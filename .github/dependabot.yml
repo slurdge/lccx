@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # All security fixes land in a single PR instead of one PR per package.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      # Routine minor/patch bumps: one PR for dev deps, one for runtime deps.
+      # Major bumps are not grouped and arrive as individual PRs.
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+      dependencies:
+        dependency-type: production
+        update-types: [minor, patch]
+
+  # Keeps the action versions used in .github/workflows up to date.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

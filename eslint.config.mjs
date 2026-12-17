@@ -6,5 +6,5 @@ export default [
   { files: ["**/*.{js,mjs,cjs,vue}"] },
   { languageOptions: { globals: globals.browser } },
   pluginJs.configs.recommended,
-  ...pluginVue.configs["flat/essential", "flat/base"],
+  ...pluginVue.configs["flat/essential"],
 ];
